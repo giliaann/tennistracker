@@ -39,6 +39,9 @@ struct CourtFormView: View {
                                 }
                             }
                         }
+                        // VoiceOver: label "Clay surface", value "Selected" (instead of reading the checkmark)
+                        .accessibilityLabel("\(surface.rawValue) surface")
+                        .accessibilityValue(surfaces.contains(surface) ? "Selected" : "Not selected")
                     }
                 }
 

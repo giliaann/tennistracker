@@ -22,17 +22,22 @@ struct MatchDetailView: View {
     var body: some View {
         List {
             Section("Match") {
-                Text("Player: \(playersViewModel.playerName(id: currentMatch.playerId))")
-                Text("Court: \(courtsViewModel.courtName(id: currentMatch.courtId))")
-                Text("Date: \(currentMatch.date.formatted(date: .numeric, time: .omitted))")
-                Text("Type: \(currentMatch.isSparring ? "Sparring" : "Match")")
+                DetailRow(label: "Player", value: playersViewModel.playerName(id: currentMatch.playerId))
+                DetailRow(label: "Court", value: courtsViewModel.courtName(id: currentMatch.courtId))
+                DetailRow(label: "Date", value: currentMatch.date.formatted(date: .numeric, time: .omitted))
+                DetailRow(label: "Type", value: currentMatch.isSparring ? "Sparring" : "Match")
                 if let surface = currentMatch.surface {
                     LabeledContent("Surface") {
                         SurfaceTag(surface: surface)
                     }
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel("Surface")
+                    .accessibilityValue(surface.rawValue)
                 }
-                Text("Ending: \(currentMatch.end.rawValue)")
+                DetailRow(label: "Ending", value: currentMatch.end.rawValue)
                 ResultText(text: currentMatch.iWon ? "Win" : "Loss", isWin: currentMatch.iWon)
+                    .accessibilityLabel("Result")
+                    .accessibilityValue(currentMatch.iWon ? "Win" : "Loss")
             }
 
             if !currentMatch.sets.isEmpty {
@@ -44,7 +49,7 @@ struct MatchDetailView: View {
             }
 
             Section("Notes") {
-                ValueOrNoneText(text: currentMatch.notes)
+                ValueOrNoneText(label: "Notes", text: currentMatch.notes)
             }
         }
         .navigationTitle(playersViewModel.playerName(id: currentMatch.playerId))

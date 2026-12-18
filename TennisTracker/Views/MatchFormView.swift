@@ -48,6 +48,7 @@ struct MatchFormView: View {
                         Text("Retirement").tag(MatchEnd.retirement)
                     }
                     .pickerStyle(.segmented)
+                    .segmentedPickerAccessibility(label: "Match ending", selection: $end)
 
                     if end != .normal {
                         Picker("Winner", selection: $winnerIsMe) {
@@ -70,9 +71,12 @@ struct MatchFormView: View {
                         HStack {
                             TextField("Me", text: $myGamesText)
                                 .multilineTextAlignment(.center)
+                                .accessibilityLabel("My games")
                             Text(":")
+                                .accessibilityHidden(true)
                             TextField("Player", text: $playerGamesText)
                                 .multilineTextAlignment(.center)
+                                .accessibilityLabel("Player's games")
                             Button("Add set") {
                                 addSet()
                             }
@@ -83,6 +87,7 @@ struct MatchFormView: View {
 
                 Section("Notes") {
                     TextField("Match description, conclusions", text: $notes, axis: .vertical)
+                        .accessibilityLabel("Notes")
                         .lineLimit(3...10)
                 }
             }

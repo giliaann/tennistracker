@@ -1,7 +1,7 @@
 import Foundation
 
 // Which matches are counted in the statistics
-enum MatchFilter: String {
+enum MatchFilter: String, CaseIterable {
     case all = "All"
     case competitive = "Matches"     // only matches that are not sparrings
     case sparring = "Sparrings"

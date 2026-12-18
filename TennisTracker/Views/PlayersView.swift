@@ -30,18 +30,22 @@ struct PlayersView: View {
                     } label: {
                         // Name on the left, locations on the right in a lighter color
                         LabeledContent(player.name, value: player.locations.joined(separator: ", "))
+                            // VoiceOver: "Player, Mark Brown, Warsaw"
+                            .accessibilityElement(children: .ignore)
+                            .accessibilityLabel("Player")
+                            .accessibilityValue(([player.name] + player.locations).joined(separator: ", "))
                     }
                 }
                 .listStyle(.plain)
                 .overlay {
                     if foundPlayers.isEmpty {
-                        ContentUnavailableView("No players found", systemImage: "magnifyingglass")
+                        EmptyListMessage(title: "No players found", systemImage: "magnifyingglass")
                     }
                 }
             }
             .navigationTitle("Players")
             .toolbar {
-                Button("Add", systemImage: "plus") {
+                Button("Add player", systemImage: "plus") {
                     showAddPlayer = true
                 }
             }

@@ -11,17 +11,20 @@ struct SearchField: View {
         HStack {
             Image(systemName: systemImage)
                 .foregroundStyle(.secondary)
+                .accessibilityHidden(true)   // only decoration, the field has its own label
 
             TextField(title, text: $text)
                 .textFieldStyle(.plain)
+                // VoiceOver: label "Search bar", value "Search by location" (and the typed text, if any)
+                .accessibilityLabel("Search bar")
+                .accessibilityValue(text.isEmpty ? title : "\(title), \(text)")
 
             if !text.isEmpty {
-                Button {
+                Button("Clear text", systemImage: "xmark.circle.fill") {
                     text = ""
-                } label: {
-                    Image(systemName: "xmark.circle.fill")
-                        .foregroundStyle(.secondary)
                 }
+                .labelStyle(.iconOnly)
+                .foregroundStyle(.secondary)
                 .buttonStyle(.plain)
             }
         }

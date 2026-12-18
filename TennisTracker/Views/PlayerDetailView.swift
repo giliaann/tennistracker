@@ -27,19 +27,21 @@ struct PlayerDetailView: View {
         if let player = viewModel.findPlayer(id: playerId) {
             List {
                 Section("Phone number") {
-                    ValueOrNoneText(text: player.phoneNumber)
+                    ValueOrNoneText(label: "Phone number", text: player.phoneNumber)
                 }
 
                 if !player.locations.isEmpty {
                     Section("Locations") {
                         ForEach(player.locations.indices, id: \.self) { index in
                             Text(player.locations[index])
+                                .accessibilityLabel("Location")
+                                .accessibilityValue(player.locations[index])
                         }
                     }
                 }
 
                 Section("Description") {
-                    ValueOrNoneText(text: player.notes)
+                    ValueOrNoneText(label: "Description", text: player.notes)
                 }
             }
             .navigationTitle(player.name)

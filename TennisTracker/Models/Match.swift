@@ -1,7 +1,7 @@
 import Foundation
 
 // How the match ended
-enum MatchEnd: String {
+enum MatchEnd: String, CaseIterable {
     case normal = "Normal"
     case walkover = "Walkover"
     case retirement = "Retirement"
@@ -34,6 +34,24 @@ struct Match: Identifiable {
 
         if end == .retirement {
             text += " (ret.)"
+        }
+        return text
+    }
+
+    // Score for VoiceOver, e.g. "6 to 4, 3 to 6", because "6:4" can be read as a time
+    var spokenScoreText: String {
+        if end == .walkover {
+            return "Walkover"
+        }
+
+        var parts: [String] = []
+        for set in sets {
+            parts.append("\(set.myGames) to \(set.playerGames)")
+        }
+        var text = parts.joined(separator: ", ")
+
+        if end == .retirement {
+            text += ", retirement"
         }
         return text
     }

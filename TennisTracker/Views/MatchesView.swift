@@ -30,19 +30,23 @@ struct MatchesView: View {
                                 .font(.caption)
                                 .foregroundStyle(.secondary)
                         }
+                        // VoiceOver reads the whole row at once: what it is, then its content
+                        .accessibilityElement(children: .ignore)
+                        .accessibilityLabel(match.isSparring ? "Sparring" : "Match")
+                        .accessibilityValue(spokenDetails(match: match))
                     }
                 }
             }
             .overlay {
                 if viewModel.matches.isEmpty {
-                    ContentUnavailableView("No matches",
-                                           systemImage: "tennisball",
-                                           description: Text("Add your first match with the + button"))
+                    EmptyListMessage(title: "No matches",
+                                     systemImage: "tennisball",
+                                     description: "Add your first match with the + button")
                 }
             }
             .navigationTitle("Played matches")
             .toolbar {
-                Button("Add", systemImage: "plus") {
+                Button("Add match", systemImage: "plus") {
                     showAddMatch = true
                 }
             }
@@ -52,6 +56,17 @@ struct MatchesView: View {
                               courtsViewModel: courtsViewModel)
             }
         }
+    }
+
+    // Row content for VoiceOver, e.g. "Mark Brown, Win, 6 to 4, 6 to 3, Court A, 18 December 2026"
+    func spokenDetails(match: Match) -> String {
+        var parts: [String] = []
+        parts.append(playersViewModel.playerName(id: match.playerId))
+        parts.append(match.iWon ? "Win" : "Loss")
+        parts.append(match.spokenScoreText)
+        parts.append(courtsViewModel.courtName(id: match.courtId))
+        parts.append(match.date.formatted(date: .long, time: .omitted))
+        return parts.joined(separator: ", ")
     }
 }
 

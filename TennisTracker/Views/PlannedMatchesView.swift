@@ -32,19 +32,23 @@ struct PlannedMatchesView: View {
                                 .font(.caption)
                                 .foregroundStyle(.secondary)
                         }
+                        // VoiceOver reads the whole row at once: what it is, then its content
+                        .accessibilityElement(children: .ignore)
+                        .accessibilityLabel(match.isSparring ? "Planned sparring" : "Planned match")
+                        .accessibilityValue(spokenDetails(match: match))
                     }
                 }
             }
             .overlay {
                 if viewModel.plannedMatches.isEmpty {
-                    ContentUnavailableView("No planned matches",
-                                           systemImage: "calendar",
-                                           description: Text("Plan a match with the + button"))
+                    EmptyListMessage(title: "No planned matches",
+                                     systemImage: "calendar",
+                                     description: "Plan a match with the + button")
                 }
             }
             .navigationTitle("Planned matches")
             .toolbar {
-                Button("Add", systemImage: "plus") {
+                Button("Plan a match", systemImage: "plus") {
                     showAddPlannedMatch = true
                 }
             }
@@ -54,6 +58,15 @@ struct PlannedMatchesView: View {
                                      courtsViewModel: courtsViewModel)
             }
         }
+    }
+
+    // Row content for VoiceOver, e.g. "Mark Brown, 20 December 2026 at 18:00, Court A"
+    func spokenDetails(match: PlannedMatch) -> String {
+        var parts: [String] = []
+        parts.append(playersViewModel.playerName(id: match.playerId))
+        parts.append(match.date.formatted(date: .long, time: .shortened))
+        parts.append(courtsViewModel.courtName(id: match.courtId))
+        return parts.joined(separator: ", ")
     }
 }
 

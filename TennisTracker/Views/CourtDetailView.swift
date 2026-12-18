@@ -36,11 +36,15 @@ struct CourtDetailView: View {
                                 }
                             }
                         }
+                        // VoiceOver reads all surfaces as one item: "Surfaces, Clay, Hard"
+                        .accessibilityElement(children: .ignore)
+                        .accessibilityLabel("Surfaces")
+                        .accessibilityValue(court.surfaces.map { $0.rawValue }.joined(separator: ", "))
                     }
                 }
 
                 Section("Description") {
-                    ValueOrNoneText(text: court.notes)
+                    ValueOrNoneText(label: "Description", text: court.notes)
                 }
             }
             .navigationTitle(court.name)

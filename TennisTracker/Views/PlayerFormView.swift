@@ -24,6 +24,8 @@ struct PlayerFormView: View {
                 Section("Locations") {
                     ForEach(locations.indices, id: \.self) { index in
                         Text(locations[index])
+                            .accessibilityLabel("Location")
+                            .accessibilityValue(locations[index])
                     }
                     .onDelete { indexes in
                         locations.remove(atOffsets: indexes)
@@ -31,15 +33,18 @@ struct PlayerFormView: View {
 
                     HStack {
                         TextField("Location", text: $newLocation)
+                            .accessibilityLabel("New location")
                         Button("Add") {
                             addLocation()
                         }
                         .disabled(newLocation.isEmpty)
+                        .accessibilityLabel("Add location")
                     }
                 }
 
                 Section("Description") {
                     TextField("Player description", text: $notes, axis: .vertical)
+                        .accessibilityLabel("Description")
                         .lineLimit(3...10)
                 }
             }

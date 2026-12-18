@@ -24,19 +24,22 @@ struct PlannedMatchDetailView: View {
     var body: some View {
         List {
             Section("Match") {
-                Text("Player: \(playersViewModel.playerName(id: currentMatch.playerId))")
-                Text("Court: \(courtsViewModel.courtName(id: currentMatch.courtId))")
-                Text("Date: \(currentMatch.date.formatted(date: .numeric, time: .shortened))")
-                Text("Type: \(currentMatch.isSparring ? "Sparring" : "Match")")
+                DetailRow(label: "Player", value: playersViewModel.playerName(id: currentMatch.playerId))
+                DetailRow(label: "Court", value: courtsViewModel.courtName(id: currentMatch.courtId))
+                DetailRow(label: "Date", value: currentMatch.date.formatted(date: .numeric, time: .shortened))
+                DetailRow(label: "Type", value: currentMatch.isSparring ? "Sparring" : "Match")
                 if let surface = currentMatch.surface {
                     LabeledContent("Surface") {
                         SurfaceTag(surface: surface)
                     }
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel("Surface")
+                    .accessibilityValue(surface.rawValue)
                 }
             }
 
             Section("Notes") {
-                ValueOrNoneText(text: currentMatch.notes)
+                ValueOrNoneText(label: "Notes", text: currentMatch.notes)
             }
 
             Section {

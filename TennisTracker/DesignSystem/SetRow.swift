@@ -7,6 +7,9 @@ struct SetRow: View {
 
     var body: some View {
         Text("Set \(number):   \(set.myGames) : \(set.playerGames)")
+            // VoiceOver: label "Set 1 result", value "6 to 4"
+            .accessibilityLabel("Set \(number) result")
+            .accessibilityValue("\(set.myGames) to \(set.playerGames)")
     }
 }
 

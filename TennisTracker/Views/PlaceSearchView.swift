@@ -25,16 +25,22 @@ struct PlaceSearchView: View {
                                 .foregroundStyle(.secondary)
                         }
                     }
+                    // VoiceOver: label "Place", value "name, address"
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel("Place")
+                    .accessibilityValue(spokenPlace(item: item))
                 }
             }
             .overlay {
                 if viewModel.results.isEmpty {
                     if viewModel.hasSearched {
-                        ContentUnavailableView.search(text: searchText)
+                        EmptyListMessage(title: "No results for \"\(searchText)\"",
+                                         systemImage: "magnifyingglass",
+                                         description: "Check the spelling or try a new search.")
                     } else {
-                        ContentUnavailableView("Search for a place",
-                                               systemImage: "magnifyingglass",
-                                               description: Text("For example a city, a village or a tennis club"))
+                        EmptyListMessage(title: "Search for a place",
+                                         systemImage: "magnifyingglass",
+                                         description: "For example a city, a village or a tennis club")
                     }
                 }
             }
@@ -53,6 +59,15 @@ struct PlaceSearchView: View {
                 }
             }
         }
+    }
+
+    // Name and address of a place for VoiceOver
+    func spokenPlace(item: MKMapItem) -> String {
+        var text = item.name ?? "Unknown place"
+        if let address = item.address {
+            text += ", \(address.fullAddress)"
+        }
+        return text
     }
 }
 
