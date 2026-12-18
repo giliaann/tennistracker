@@ -36,6 +36,9 @@ struct ContentView: View {
                             matchesViewModel: matchesViewModel,
                             plannedMatchesViewModel: plannedMatchesViewModel)
             }
+            Tab("Game", systemImage: "snowflake") {
+                SnowmanGameView()
+            }
         }
     }
 }
